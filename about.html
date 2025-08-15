@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>About Us - AWA</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css?family=Inter:400,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Page-scoped styles -->
+  <style>
+    :root{
+      --awa-teal:#00796B; --awa-mint:#80CBC4; --awa-lime:#C5E1A5;
+      --awa-mint-soft:#E9F7F5; --awa-mint-soft-2:#F5FBF9; --ink:#234c46;
+      --tile-outline:#d6efe9;        /* subtle border to define tile edge */
+      --tile-shadow:0 4px 22px rgba(0,121,107,0.10);
+    }
+
+    /* ===== HERO (still image) ===== */
+    .about-hero{
+      position: relative; min-height: 46vh; display: grid; place-items: center;
+      color:#fff; background:#003b35 url('images/flagship.jpg') center/cover no-repeat;
+      margin-bottom: 1.8rem;
+    }
+    .about-hero::before{
+      content:""; position:absolute; inset:0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.38) 100%);
+      z-index:0;
+    }
+    .about-hero-content{ position:relative; z-index:1; text-align:center; max-width: 940px; padding: 1.2rem; }
+    .about-hero h1{ font-size: clamp(1.9rem, 3.2vw, 2.7rem); margin:0 0 .6rem; }
+    .about-hero p{ font-size: clamp(1rem, 1.3vw, 1.12rem); opacity:.97; line-height:1.65; }
+
+    /* ===== Page wrapper ===== */
+    .about-wrap{ max-width:1120px; margin: 0 auto 2.8rem auto; padding: 0 1rem; }
+
+    /* Spacing rhythm */
+    .about-block{ margin: 2.6rem 0; }
+    .about-block h2{ color:var(--awa-teal); margin:0 0 .6rem; }
+    .about-lead{ color:var(--ink); line-height:1.75; }
+
+    /* ===== Tile baseline (stronger edge) ===== */
+    .tile{
+      background:#fff;
+      border: 1px solid var(--tile-outline);
+      border-radius: 16px;
+      box-shadow: var(--tile-shadow);
+    }
+
+    /* ===== Mission ===== */
+    .mission-split{
+      display:grid; grid-template-columns: 1.1fr 0.9fr; gap:1.2rem; align-items:center;
+      padding:1.2rem;
+    }
+    .mission-split.tile{ padding:1.4rem; }
+    .mission-head{ display:flex; align-items:center; gap:.8rem; flex-wrap:wrap; }
+    .chip-mail{
+      display:inline-block; background:#ffffff; color:var(--awa-teal); border:2px solid var(--awa-mint);
+      border-radius:999px; padding:.25rem .6rem; font-weight:700; font-size:.9rem; text-decoration:none;
+    }
+    .mission-media img{
+      width:100%; height:340px; object-fit:cover; border-radius:14px; box-shadow:0 8px 24px rgba(0,121,107,0.12);
+    }
+    .mission-text p{ color:var(--ink); }
+    .mission-points{ margin:.8rem 0 0 0; padding-left:1.1rem; color:var(--ink); }
+    .mission-points li{ margin:.35rem 0; }
+
+    /* ===== Vision ===== */
+    .vision-card{
+      border-left:6px solid var(--awa-teal);
+      padding:1.1rem 1rem;
+    }
+    .vision-card.tile{ padding:1.2rem 1.1rem; }
+    .vision-card p{ color:var(--ink); }
+
+    /* ===== What We Do - four expanded tiles ===== */
+    .wwe-grid{ display:grid; grid-template-columns: repeat(4,1fr); gap:1rem; }
+    .wwe-card{ padding:1rem; }
+    .wwe-card h3{ color:var(--awa-teal); margin:.1rem 0 .35rem; }
+    .wwe-card p{ color:var(--ink); }
+    .wwe-meta{ margin-top:.6rem; font-size:.92rem; color:#2d5d56; }
+    .chip{ display:inline-block; background:var(--awa-lime); color:#045e51; border-radius:999px; padding:.18rem .55rem; font-size:.8rem; margin-right:.3rem; }
+
+    /* ===== How We Work - expanded ===== */
+    .hww-grid{ display:grid; grid-template-columns: repeat(3,1fr); gap:1rem; }
+    .hww-card{ padding:1rem; }
+    .hww-card h4{ color:var(--awa-teal); margin:.1rem 0 .3rem; }
+    .hww-card p{ color:var(--ink); }
+
+    /* ===== Work With Us (unchanged CTA) ===== */
+    .work-with-us{
+      position: relative; overflow: hidden; margin: 2.8rem 0 0;
+      border-radius:18px;
+      background: linear-gradient(110deg, var(--awa-mint) 0%, var(--awa-lime) 100%);
+      box-shadow:0 2px 14px rgba(0,121,107,0.10); color:#003b35;
+    }
+    .work-with-us::before{
+      content:""; position:absolute; inset:0; opacity:0.12;
+      background: url('images/banana-leaves.jpg') center/cover no-repeat; mix-blend-mode: multiply;
+    }
+    .wwu-inner{ position:relative; z-index:1; padding: 1.8rem 1.2rem; display:grid; grid-template-columns: 2fr 1fr; gap:1rem; align-items:center; }
+    .wwu-text h2{ color:#004d45; margin:0 0 .4rem; }
+    .wwu-text p{ color:#0f5a51; line-height:1.6; margin:0; }
+    .wwu-cta{ display:flex; gap:.6rem; justify-content:flex-start; flex-wrap:wrap; }
+    .btn{ display:inline-block; text-decoration:none; cursor:pointer; border:none; border-radius:26px; padding:.8rem 1.4rem; font-weight:700; letter-spacing:.01em; box-shadow:0 2px 12px rgba(0,121,107,0.09); transition:.2s ease; }
+    .btn-primary{ background:var(--awa-teal); color:var(--awa-mint); }
+    .btn-primary:hover{ background:#005c51; color:var(--awa-lime); }
+    .btn-light{ background:#ffffff; color:#0f5a51; }
+    .btn-light:hover{ background:#f3fff8; }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 1024px){
+      .mission-split{ grid-template-columns:1fr; }
+      .wwe-grid{ grid-template-columns:1fr 1fr; }
+      .hww-grid{ grid-template-columns:1fr 1fr; }
+    }
+    @media (max-width: 600px){
+      .wwe-grid, .hww-grid{ grid-template-columns:1fr; }
+      .mission-media img{ height:220px; }
+      .about-hero{ min-height: 42vh; }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="navbar">
+    <div class="navbar-content">
+      <a href="index.html" class="logo-link">
+        <img src="assets/logo.svg" alt="AWA Logo" class="logo-img">
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" class="active">About Us</a></li>
+        <li><a href="work.html">Our Work</a></li>
+        <li><a href="get-involved.html">Get Involved</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="awa-main">
+    <!-- HERO -->
+    <header class="about-hero">
+      <div class="about-hero-content">
+        <h1>About Adaptation Works Africa (AWA)</h1>
+        <p>
+          We help communities, ecosystems, and public systems adapt to climate change by combining
+          nature-based solutions, inclusive partnerships, and delivery readiness. Our focus is long-term resilience that protects people and landscapes.
+        </p>
+      </div>
+    </header>
+
+    <section class="about-wrap">
+
+      <!-- MISSION -->
+      <section class="about-block">
+        <div class="mission-split tile">
+          <div class="mission-text">
+            <div class="mission-head">
+              <h2>Mission</h2>
+            </div>
+            <p class="about-lead">
+              At Adaptation Works Africa, our mission is to help African communities adapt to the realities of climate change by linking them with the resources, knowledge, and partnerships they need. We advance climate-resilient livelihoods, mobilize finance for adaptation, and promote solutions that protect both people and ecosystems.
+            </p>
+            <ul class="mission-points">
+              <li>Connecting local priorities with global climate finance</strong> – enabling access to funds from mechanisms such as the Green Climate Fund (GCF) and Adaptation Fund (AF).</li>
+              <li>Implementing nature-based and climate-smart solutions</strong> – restoring ecosystems, promoting sustainable livelihoods, and building adaptive capacity.</li>
+              <li>Strengthening resilience through inclusive partnerships</strong> – ensuring that vulnerable groups are centered in decision-making and benefit equitably from climate action.</li>
+            </ul>
+          </div>
+          <div class="mission-media">
+            <!-- Use an asset not yet used on this page -->
+            <img src="images/corn-hand.jpg" alt="corn hand and food security" />
+          </div>
+        </div>
+      </section>
+
+      <!-- VISION -->
+      <section class="about-block">
+        <h2>Vision</h2>
+        <div class="vision-card tile">
+          <p class="about-lead">
+            A climate-resilient Africa where people, nature, and institutions work in harmony to secure just and sustainable futures.
+            Resilience grows when exposure is reduced, adaptive capacity is strengthened, and essential services and ecosystem functions are preserved during climate stress.
+          </p>
+        </div>
+      </section>
+
+      <!-- WHAT WE DO -->
+      <section class="about-block">
+        <h2>What We Do</h2>
+        <div class="wwe-grid">
+          <!-- 1 -->
+          <article class="wwe-card tile">
+            <h3>EbA Landscapes</h3>
+            <p>
+              We design and implement ecosystem-based adaptation across farms, rangelands, and watersheds.
+              Focus areas include farmer-managed natural regeneration, assisted natural regeneration, wetland rehabilitation, and climate-smart land use.
+            </p>
+            <div class="wwe-meta">
+              <span class="chip">EbA</span><span class="chip">FMNR</span><span class="chip">Wetlands</span>
+            </div>
+          </article>
+          <!-- 2 -->
+          <article class="wwe-card tile">
+            <h3>Climate Finance Readiness</h3>
+            <p>
+              We help public and civil society partners develop bankable adaptation pipelines that meet fiduciary and safeguards standards.
+              Support includes concept notes, logical frameworks, budgeting, environmental and social safeguards, and monitoring for learning.
+            </p>
+            <div class="wwe-meta">
+              <span class="chip">Finance</span><span class="chip">Fiduciary</span><span class="chip">ESS</span>
+            </div>
+          </article>
+          <!-- 3 -->
+          <article class="wwe-card tile">
+            <h3>Institutions and Governance</h3>
+            <p>
+              We strengthen coordination platforms, integrate risk information into planning, and support operations and maintenance for durable service delivery.
+              Clear roles and practical systems improve effectiveness and equity of adaptation investments.
+            </p>
+            <div class="wwe-meta">
+              <span class="chip">Coordination</span><span class="chip">O&amp;M</span><span class="chip">Risk Info</span>
+            </div>
+          </article>
+          <!-- 4 -->
+          <article class="wwe-card tile">
+            <h3>Knowledge and Partnerships</h3>
+            <p>
+              We broker learning between communities, researchers, and government actors.
+              Evidence synthesis and participatory monitoring help scale interventions that show measurable resilience outcomes in local context.
+            </p>
+            <div class="wwe-meta">
+              <span class="chip">Learning</span><span class="chip">Evidence</span><span class="chip">Scale</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- HOW WE WORK -->
+      <section class="about-block">
+        <h2>How We Work</h2>
+        <div class="hww-grid">
+          <article class="hww-card tile">
+            <h4>Locally Led and Inclusive</h4>
+            <p>
+              We build participatory design and stewardship into project cycles.
+              The inclusion of women, youth, and marginalized groups improves uptake, equity, and long-term results.
+            </p>
+          </article>
+          <article class="hww-card tile">
+            <h4>Evidence and Risk</h4>
+            <p>
+              Hazard, exposure, and vulnerability analyses inform siting and design.
+              We blend scientific and local knowledge to select measures that reduce risk and sustain ecosystem services.
+            </p>
+          </article>
+          <article class="hww-card tile">
+            <h4>Finance and Delivery Readiness</h4>
+            <p>
+              We prepare partners for execution with procurement plans, supervisory support, and adaptive management linked to monitoring.
+              Defined roles and budgets enable timely delivery.
+            </p>
+          </article>
+          <article class="hww-card tile">
+            <h4>Safeguards and Monitoring</h4>
+            <p>
+              Environmental and social safeguards, grievance redress, and results frameworks protect communities and ecosystems.
+              Monitoring and learning improve effectiveness over time.
+            </p>
+          </article>
+          <article class="hww-card tile">
+            <h4>Partnerships First</h4>
+            <p>
+              We implement with and through public institutions, community organizations, and research partners to build ownership and scale what works.
+            </p>
+          </article>
+          <article class="hww-card tile">
+            <h4>Scaling and Replication</h4>
+            <p>
+              We focus on interventions that are simple to operate and maintain, have clear co-benefits, and can be replicated across similar contexts.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- WORK WITH US (unchanged) -->
+      <section class="work-with-us">
+        <div class="wwu-inner">
+          <div class="wwu-text">
+            <h2>Work With Us</h2>
+            <p>
+              AWA partners with and through African public institutions, civil society, research bodies,
+              and international organizations. We welcome collaborations on EbA landscape programs,
+              climate finance readiness and pipelines, and institutional strengthening that turn plans into resilient outcomes.
+            </p>
+          </div>
+          <div class="wwu-cta">
+            <a href="mailto:info@adaptationworksafrica.org" class="btn btn-light"
+               onclick="alert('This will open your email client to contact us directly at info@adaptationworksafrica.org');">
+              Partner with AWA
+            </a>
+            <a href="get-involved.html" class="btn btn-primary">Get Involved</a>
+          </div>
+        </div>
+      </section>
+
+    </section>
+  </main>
+
+  <!-- Mountain Valley Banner Strip -->
+<section class="mountain-strip"></section>
+
+  <!-- FOOTER -->
+  <footer class="footer" style="background-image: url('images/footer-bg.jpg');">
+    <div class="footer-overlay">
+      <div class="footer-content">
+        <p>&copy; 2025. All rights reserved. | Adaptation Works Africa (AWA)</p>
+        <div class="footer-links">
+          <a href="mailto:info@adaptationworksafrica.org"
+             onclick="alert('This will open your email client to contact us directly at info@adaptationworksafrica.org');">
+            info@adaptationworksafrica.org
+          </a>
+          <span>|</span>
+          <a href="#">LinkedIn</a>
+          <span>|</span>
+          <a href="privacy-policy.html">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

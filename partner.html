@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Partner With Us - AWA</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Fonts & Main CSS -->
+  <link href="https://fonts.googleapis.com/css?family=Inter:400,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    :root{
+      --awa-teal:#00796B; --awa-mint:#80CBC4; --awa-lime:#C5E1A5; --white:#fff;
+      --ink:#234c46; --muted:#5b7f79; --soft:#F5FBF9; --edge:#d6efe9;
+      --shadow:0 10px 28px rgba(0,121,107,.10);
+      --control-h: 50px;
+      --radius: 12px;
+    }
+
+    .nav-links a[href*="partner"]{ color:var(--awa-teal); font-weight:700; }
+
+    /* ---------- HERO ---------- */
+    .partner-hero{
+      position:relative; color:#fff; overflow:hidden;
+      background:#063e37 url('images/flagship.jpg') center/cover no-repeat;
+      min-height:42vh; display:grid; place-items:center; text-align:center;
+    }
+    .partner-hero::before{
+      content:""; position:absolute; inset:0;
+      background:linear-gradient(120deg, rgba(0,121,107,.90), rgba(128,203,196,.62));
+      mix-blend-mode:multiply;
+    }
+    .partner-hero__inner{ position:relative; z-index:1; max-width:1000px; padding: 2.2rem 1rem; }
+    .partner-hero h1{ margin:0 0 .5rem; font-size: clamp(1.9rem,3.2vw,2.7rem); }
+    .partner-hero p{ margin:0 auto 1rem; color:#EAF7F4; max-width:900px; }
+    .partner-hero__cta{ display:flex; gap:.7rem; justify-content:center; flex-wrap:wrap; margin-top:.4rem; }
+
+    /* ---------- WRAP & TILES ---------- */
+    .partner-wrap{ max-width:1100px; margin:2rem auto; padding:0 1rem; }
+    .section{ margin-bottom:1.6rem; }
+    .grid-2{ display:grid; grid-template-columns: 1.1fr 1fr; gap:1.2rem; align-items:stretch; }
+    .grid-3{ display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:1.1rem; }
+
+    .tile{
+      background:#fff; border:1px solid var(--edge); border-radius:16px;
+      box-shadow: var(--shadow);
+      padding: 1.25rem;
+    }
+    .tile.media img{ width:100%; height:100%; min-height:260px; object-fit:cover; border-radius:12px; }
+
+    .lead{ color:var(--ink); }
+    .bullets{ margin:.6rem 0 0 1.2rem; color:#2d5d56; }
+    .bullets li{ margin-bottom:.35rem; }
+    .partner-types .tile h3{ color:var(--awa-teal); margin:.2rem 0 .2rem; }
+    .pill{
+      display:inline-block; background:var(--awa-lime); color:#045e51; border-radius:999px;
+      padding:.22rem .6rem; font-weight:700; font-size:.82rem;
+    }
+
+    .process h2{ color:var(--awa-teal); margin:0 0 .6rem; }
+    .steps{ margin:0; padding:0; list-style:none; display:grid; gap:.55rem; }
+    .steps li{ color:#2d5d56; background:#f7fcfb; border:1px solid #e3f6f1; border-radius:12px; padding:.85rem; }
+    .steps li strong{ color:#045e51; }
+
+    .mini-pills{ display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.4rem; }
+    .mini-pills .pill{ background:#E7F6F3; }
+
+    /* ---------- FORM (clean, aligned, Safari-friendly) ---------- */
+    .partner-form h2{ color:var(--awa-teal); margin:.2rem 0 .2rem; }
+    .partner-form .muted{ color:var(--muted); margin:0 0 .9rem; }
+
+    .awa-form{ display:grid; gap:1.1rem; }
+    .form-row{ display:grid; grid-template-columns:1fr 1fr; gap:1.1rem; }
+    .form-row--single{ display:block; }
+
+    .field label{
+      display:block; font-weight:700; color:var(--awa-teal);
+      margin:0 0 .35rem;
+    }
+
+    /* Normalize control look (Safari/Chrome/Firefox) */
+    .field input,
+    .field select,
+    .field textarea{
+      width:100%;
+      font: inherit;
+      color:#0d3f39;
+      background:#f7fdfa;
+      border:1px solid var(--awa-mint);
+      border-radius: var(--radius);
+      padding: .75rem .9rem;
+      box-sizing: border-box;
+      outline:none;
+      transition: box-shadow .15s ease, border-color .15s ease, background .15s ease;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    /* Consistent control height (including Safari selects) */
+    .field input,
+    .field select{
+      height: var(--control-h);
+      line-height: 1.25;
+    }
+
+    .field textarea{
+      min-height: 160px;
+      resize: vertical;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder{
+      color:#8aa8a3;
+    }
+
+    /* Custom select arrow (works in Safari) */
+    .select{ position:relative; }
+    .select::after{
+      content:"";
+      position:absolute; pointer-events:none;
+      right: 12px; top: 50%; transform: translateY(-50%);
+      width: 14px; height: 14px;
+      background-repeat:no-repeat; background-size: 14px 14px;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="%23045e51"><path d="M3.2 5.2l3.8 3.8 3.8-3.8" stroke="%23045e51" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>');
+    }
+    .select select{ padding-right: 2.5rem; }
+
+    /* Focus state */
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus{
+      border-color:#5bbcb2;
+      box-shadow:0 0 0 4px rgba(128,203,196,.25);
+      background:#fff;
+    }
+
+    /* Submit + privacy note */
+    .privacy-note{ font-size:.92rem; color:#607d79; margin-top:.2rem; }
+    .awa-form .btn{ justify-self:start; }
+
+    /* Buttons (reuse styles for consistency) */
+    .btn{
+      display:inline-block; text-decoration:none; border:none; border-radius:999px;
+      padding:.7rem 1.25rem; font-weight:800; cursor:pointer;
+      transition: transform .05s ease, box-shadow .2s ease, background .2s ease, color .2s ease;
+    }
+    .btn:active{ transform: translateY(1px); }
+    .btn-primary{ background:var(--awa-teal); color:#fff; box-shadow:0 4px 12px rgba(0,121,107,.12); }
+    .btn-primary:hover{ background:#005c51; }
+    .btn-light{ background:#fff; color:#045e51; border:1px solid var(--edge); box-shadow:0 4px 10px rgba(0,121,107,.08); }
+    .btn-light:hover{ background:#f8fffd; border-color:#80CBC4; }
+
+    /* Invite banner */
+    .soft-invite{
+      display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap;
+      background: linear-gradient(110deg, var(--awa-mint), var(--awa-lime));
+      color:#0b423b;
+    }
+    .soft-invite__text h3{ margin:.2rem 0 .3rem; color:#0b423b; }
+    .soft-invite__text p{ margin:0; color:#0b423b; }
+    .soft-invite__cta{ display:flex; gap:.6rem; }
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .grid-2{ grid-template-columns:1fr; }
+      .grid-3{ grid-template-columns:1fr 1fr; }
+      .partner-hero{ min-height: 38vh; }
+    }
+    @media (max-width: 640px){
+      .grid-3{ grid-template-columns:1fr; }
+      .form-row{ grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="navbar">
+    <div class="navbar-content">
+      <a href="index.html" class="logo-link">
+        <img src="assets/logo.svg" alt="AWA Logo" class="logo-img">
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="work.html">Our Work</a></li>
+        <li><a href="get-involved.html">Get Involved</a></li>
+        <!-- Optional to add Partner in nav:
+        <li><a href="partner.html" class="active">Partner</a></li>
+        -->
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- HERO -->
+    <header class="partner-hero">
+      <div class="partner-hero__inner">
+        <h1>Partner With AWA</h1>
+        <p>
+          We collaborate with African public institutions, civil society, research bodies, and international organisations
+          to turn adaptation plans into measurable, people-centred results.
+        </p>
+        <div class="partner-hero__cta">
+          <a href="#partner-form" class="btn btn-primary">Submit Partnership Interest</a>
+          <a href="mailto:info@adaptationworksafrica.org" class="btn btn-light"
+             onclick="alert('This will open your email client to contact us directly at info@adaptationworksafrica.org');">
+             Email Our Team
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- VALUE & FIT -->
+    <section class="partner-wrap section">
+      <div class="grid-2">
+        <div class="tile">
+          <h2>Why Work With AWA</h2>
+          <p class="lead">
+            AWA links <strong>local priorities</strong> with <strong>global climate finance</strong> and implements
+            <strong>nature-based, climate-smart solutions</strong> through inclusive partnerships that centre vulnerable groups.
+          </p>
+          <ul class="bullets">
+            <li>Finance readiness for GCF/AF pipelines and delivery systems</li>
+            <li>Ecosystem-based adaptation and landscape restoration</li>
+            <li>Institutional strengthening across local–national levels</li>
+            <li>Participatory design, MEL, and learning loops</li>
+          </ul>
+        </div>
+        <div class="tile media">
+          <img src="images/partnership.jpg" alt="Community adaptation near waterways">
+        </div>
+      </div>
+
+      <!-- PARTNERSHIP TYPES -->
+      <section class="grid-3 partner-types section">
+        <div class="tile">
+          <h3>Technical Delivery Partners</h3>
+          <p>Co-design and implement EbA and NBS interventions; contribute domain expertise (agriculture, water, forestry, energy).</p>
+          <span class="pill">Implementation</span>
+        </div>
+        <div class="tile">
+          <h3>Financing & Readiness Partners</h3>
+          <p>Develop concepts, logframes, ESS, fiduciary systems, and supervision plans for GCF/AF and bilateral windows.</p>
+          <span class="pill">Finance</span>
+        </div>
+        <div class="tile">
+          <h3>Evidence & Learning Partners</h3>
+          <p>Strengthen risk information, monitoring, and knowledge brokering to scale what works across geographies.</p>
+          <span class="pill">Knowledge</span>
+        </div>
+      </section>
+
+      <!-- HOW WE COLLABORATE -->
+      <section class="tile process section">
+        <h2>How We Collaborate</h2>
+        <ol class="steps">
+          <li><strong>Discovery.</strong> We align on objectives, geographies, beneficiaries, and safeguards.</li>
+          <li><strong>Design.</strong> We co-develop pathways, budgets, MEL, and delivery roles.</li>
+          <li><strong>Mobilise.</strong> We package finance (readiness or projects) and confirm implementation arrangements.</li>
+          <li><strong>Deliver & Learn.</strong> We implement with communities, track results, and adapt based on evidence.</li>
+        </ol>
+      </section>
+
+      <!-- FOCUS -->
+      <section class="grid-2 section">
+        <div class="tile">
+          <h3>Priority Geographies</h3>
+          <p>Initial focus in East Africa with the ability to expand through partnerships. We work with and through public systems, CSOs, and regional platforms.</p>
+          <div class="mini-pills">
+            <span class="pill">Uganda</span>
+            <span class="pill">Rwanda</span>
+            <span class="pill">Kenya</span>
+            <span class="pill">Tanzania</span>
+            <span class="pill">DRC</span>
+          </div>
+        </div>
+        <div class="tile">
+          <h3>Core Sectors</h3>
+          <p>We strengthen resilience across the following sectors with an emphasis on inclusion and measurable outcomes:</p>
+          <div class="mini-pills">
+            <span class="pill">Agriculture</span>
+            <span class="pill">Water</span>
+            <span class="pill">Forestry & Landscapes</span>
+            <span class="pill">Energy (DRE & PUE)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- PARTNER FORM (CLEAN & ALIGNED) -->
+      <section class="tile partner-form section" id="partner-form">
+        <h2>Partnership Interest Form</h2>
+        <p class="muted">Complete this short form and our team will follow up promptly.</p>
+
+        <form action="https://formsubmit.co/info@adaptationworksafrica.org" method="POST" class="awa-form" autocomplete="on">
+          <!-- FormSubmit configuration -->
+          <input type="hidden" name="_next" value="confirmation.html">
+          <input type="hidden" name="_subject" value="New Partnership Inquiry - AWA">
+          <input type="hidden" name="_captcha" value="true">
+
+          <!-- Honeypot -->
+          <div style="display:none;">
+            <label>Leave this field blank</label>
+            <input type="text" name="_honey">
+          </div>
+
+          <!-- Org -->
+          <div class="form-row">
+            <div class="field">
+              <label for="org">Organisation</label>
+              <input type="text" id="org" name="Organisation" placeholder="Green Africa Initiative" required>
+            </div>
+            <div class="field select">
+              <label for="orgType">Organisation Type</label>
+              <select id="orgType" name="Organisation Type" required>
+                <option value="">Select</option>
+                <option>Government / Public Agency</option>
+                <option>CSO / CBO</option>
+                <option>Research / University</option>
+                <option>Development Partner</option>
+                <option>Private Sector</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Contact -->
+          <div class="form-row">
+            <div class="field">
+              <label for="name">Contact Name</label>
+              <input type="text" id="name" name="Contact Name" placeholder="Olivia Smith" required>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="Email" placeholder="olivia@example.com" required>
+            </div>
+          </div>
+
+          <!-- Phone/Country -->
+          <div class="form-row">
+            <div class="field">
+              <label for="phone">Phone <span class="optional" style="font-weight:400;color:#777;">(optional)</span></label>
+              <input type="tel" id="phone" name="Phone" placeholder="+256712345678">
+            </div>
+            <div class="field">
+              <label for="country">Country</label>
+              <input type="text" id="country" name="Country" placeholder="Uganda" required>
+            </div>
+          </div>
+
+          <!-- Area & Geos -->
+          <div class="form-row">
+            <div class="field select">
+              <label for="areas">Partnership Area</label>
+              <select id="areas" name="Partnership Area" required>
+                <option value="">Select</option>
+                <option>Finance Readiness (GCF/AF)</option>
+                <option>Ecosystem-based Adaptation</option>
+                <option>Institutional Strengthening</option>
+                <option>Evidence & Learning</option>
+                <option>Other / Mixed</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="geos">Geography(ies)</label>
+              <input type="text" id="geos" name="Geographies" placeholder="Uganda, Rwanda">
+            </div>
+          </div>
+
+          <!-- Summary -->
+          <div class="form-row form-row--single">
+            <div class="field">
+              <label for="summary">Brief Description (1–2 paragraphs)</label>
+              <textarea id="summary" name="Brief Description" placeholder="What challenge are we solving together? Intended beneficiaries, expected outcomes, timelines." required></textarea>
+            </div>
+          </div>
+
+          <!-- Timing & Funding -->
+          <div class="form-row">
+            <div class="field">
+              <label for="timeline">Expected Timeline</label>
+              <input type="text" id="timeline" name="Timeline" placeholder="Q4 2025 – Q2 2027">
+            </div>
+            <div class="field select">
+              <label for="budget">Funding</label>
+              <select id="budget" name="Funding">
+                <option value="">Select</option>
+                <option>Funding Available</option>
+                <option>Funding to be Mobilised</option>
+                <option>Seeking Co-financing</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Submit Partnership Interest</button>
+          <p class="privacy-note">Your information will be handled under our <a href="privacy-policy.html">Privacy Policy</a>.</p>
+        </form>
+      </section>
+
+      <!-- Volunteers / Early Partners -->
+      <section class="tile soft-invite section">
+        <div class="soft-invite__text">
+          <h3>Volunteers & Early Partners</h3>
+          <p>
+            AWA welcomes skilled volunteers and early partners. We operate with lean resources and prioritise impact;
+            compensation may be limited until additional funds are mobilised, but we strive to recognise contributions
+            and build durable collaborations.
+          </p>
+        </div>
+        <div class="soft-invite__cta">
+          <a href="get-involved.html" class="btn btn-light">Explore Ways to Contribute</a>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Mountain Valley Banner Strip -->
+  <section class="mountain-strip"></section>
+
+  <!-- FOOTER -->
+  <footer class="footer" style="background-image: url('images/footer-bg.jpg');">
+    <div class="footer-overlay">
+      <div class="footer-content">
+        <p>&copy; 2025. All rights reserved. | Adaptation Works Africa (AWA)</p>
+        <div class="footer-links">
+          <a href="mailto:info@adaptationworksafrica.org"
+             onclick="alert('This will open your email client to contact us directly at info@adaptationworksafrica.org');">
+            info@adaptationworksafrica.org
+          </a>
+          <span>|</span>
+          <a href="#">LinkedIn</a>
+          <span>|</span>
+          <a href="privacy-policy.html">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Get Involved - AWA</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css?family=Inter:400,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    :root{
+      --awa-teal:#00796B; --awa-mint:#80CBC4; --awa-lime:#C5E1A5;
+      --ink:#234c46; --soft:#F5FBF9; --edge:#d6efe9;
+      --shadow:0 10px 28px rgba(0,121,107,.12);
+    }
+
+    /* NAV active state */
+    .nav-links a[href*="get-involved"]{ color:var(--awa-teal); font-weight:700; }
+
+    /* GLOBAL CONTAINER */
+    .gi-container { max-width:1200px; margin:0 auto; padding:0 1rem; }
+
+    /* HERO */
+    .gi-hero{
+      position:relative; min-height:48vh; display:grid; place-items:center; color:#fff;
+      background:#063e37 url('images/baobab-bg.jpg') center/cover no-repeat; overflow:hidden;
+    }
+    .gi-hero::before{
+      content:""; position:absolute; inset:0;
+      background:linear-gradient(120deg, rgba(0,121,107,.86) 0%, rgba(128,203,196,.66) 100%);
+      mix-blend-mode:multiply;
+    }
+    .gi-hero__inner{ position:relative; z-index:1; text-align:center; max-width: 980px; padding: 2.6rem 1rem; }
+    .gi-hero h1{ margin:0 0 .4rem; font-size: clamp(1.7rem, 3.1vw, 2.6rem); }
+    .gi-hero p{ margin:.35rem 0; line-height:1.65; color:#E9F7F5; }
+    .gi-badges{ margin-top:.7rem; display:flex; gap:.5rem; justify-content:center; flex-wrap:wrap; }
+    .gi-badge{ background:#fff; color:#045e51; border-radius:999px; padding:.35rem .8rem; font-weight:700; box-shadow:0 3px 12px rgba(0,0,0,.08); }
+
+    /* MAIN WRAP */
+    .gi-main{ background:linear-gradient(180deg,#F5FBF9 0%, #ffffff 100%); }
+
+    /* WAYS TO CONTRIBUTE */
+    .ways{ margin: 2.2rem auto; }
+    .ways h2{ color:var(--awa-teal); margin:0 0 .6rem; text-align:center; }
+    .ways p.lead{ color:#2d5d56; text-align:center; margin:0 auto 1.2rem; max-width:850px; line-height:1.7; }
+    .ways-grid{
+      margin-top:1rem; display:grid; grid-template-columns: repeat(3,1fr);
+      gap: 1.2rem; align-items: stretch;
+    }
+    .way{
+      background:#fff; border:1px solid var(--edge); border-radius:16px; box-shadow:var(--shadow);
+      padding:1.1rem; display:flex; flex-direction:column; min-height:220px;
+    }
+    .way h3{ color:var(--awa-teal); margin:.1rem 0 .2rem; }
+    .way p{ color:#2d5d56; line-height:1.6; }
+    .tags{ display:flex; gap:.35rem; flex-wrap:wrap; margin-top:auto; }
+    .tag{ background:var(--awa-lime); color:#045e51; padding:.2rem .55rem; border-radius:999px; font-size:.82rem; }
+
+    /* VOLUNTEERS & CAREERS */
+    .vc{ margin: 2.2rem auto; display:grid; grid-template-columns: 1.1fr 1fr; gap:1.2rem; align-items:start; }
+    .card{
+      background:#fff; border:1px solid var(--edge); border-radius:16px; box-shadow:var(--shadow); padding:1.2rem; display:flex; flex-direction:column;
+    }
+    .card h2, .card h3{ color:var(--awa-teal); margin:.2rem 0 .5rem; }
+    .card p{ color:#2d5d56; line-height:1.65; }
+    .empty-state{
+      background:linear-gradient(120deg,#80CBC4 0%, #C5E1A5 100%); color:#083f38;
+      border-radius:14px; padding:.9rem 1rem; font-weight:700; display:flex; align-items:center; gap:.6rem;
+      box-shadow:0 6px 18px rgba(0,121,107,.18); margin:.6rem 0 0;
+    }
+
+    /* FORM */
+    .form-wrap{ margin: 2.2rem auto 2.6rem auto; display:grid; grid-template-columns: 1fr 1.1fr; gap:1.2rem; align-items:start; }
+    .form-info ul{ margin:.4rem 0 0 1.1rem; }
+    .form-info li{ margin:.35rem 0; color:#2d5d56; }
+
+    .form-card{ position:relative; background:#ffffff; border:1px solid var(--edge); border-radius:18px; box-shadow:var(--shadow); overflow:hidden; }
+    .form-head{ background:linear-gradient(110deg, var(--awa-mint) 0%, var(--awa-lime) 100%); color:#004d45; padding:1rem 1.2rem; font-weight:800; }
+    .awa-form{ padding:1.1rem 1.1rem 1.4rem; }
+
+    .awa-form label{ font-weight:700; color:var(--awa-teal); margin-top:.25rem; }
+    .awa-form input, .awa-form textarea{
+      width:100%; box-sizing:border-box; margin:.55rem 0 1rem; padding:.9rem 1rem;
+      border:1px solid var(--awa-mint); border-radius:12px; background:#f7fdfa; font-size:1rem;
+      transition:border-color .15s ease, box-shadow .15s ease;
+    }
+    .awa-form input:focus, .awa-form textarea:focus{
+      outline:none; border-color:#49b8ab; box-shadow:0 0 0 3px rgba(128,203,196,.25);
+    }
+    .awa-form input::placeholder, .awa-form textarea::placeholder{ color:#7aa9a2; }
+    .row{ display:grid; grid-template-columns: 1fr 1fr; gap:1rem; margin:0; }
+    .row > div{ display:flex; flex-direction:column; }
+    .hint{ font-size:.92rem; color:#4a7970; margin:-.6rem 0 .8rem; }
+
+    .awa-form button[type="submit"]{
+      background:var(--awa-teal); color:#fff; border:none; font-weight:800; letter-spacing:.02em;
+      padding:1rem 1.2rem; border-radius:28px; cursor:pointer; transition:.2s ease;
+      box-shadow:0 10px 26px rgba(0,121,107,.22);
+    }
+    .awa-form button[type="submit"]:hover{ background:#005c51; }
+    .form-foot{
+      display:flex; justify-content:space-between; align-items:center; gap:.8rem; flex-wrap:wrap;
+      padding:0 1.1rem 1.1rem; color:#6a6a6a; font-size:.95rem;
+    }
+    .form-foot a{ color:var(--awa-teal); text-decoration:underline; }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px){
+      .ways-grid{ grid-template-columns:1fr 1fr; }
+      .vc{ grid-template-columns:1fr; }
+      .form-wrap{ grid-template-columns:1fr; }
+    }
+    @media (max-width: 680px){
+      .ways-grid{ grid-template-columns:1fr; }
+      .row{ grid-template-columns:1fr; }
+      .gi-hero{ min-height:42vh; }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="navbar">
+    <div class="navbar-content">
+      <a href="index.html" class="logo-link">
+        <img src="assets/logo.svg" alt="AWA Logo" class="logo-img">
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="work.html">Our Work</a></li>
+        <li><a href="get-involved.html" class="active">Get Involved</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="gi-hero">
+    <div class="gi-hero__inner">
+      <h1>Get Involved with Adaptation Works Africa</h1>
+      <p><strong>Help restore ecosystems, strengthen local institutions, and unlock adaptation finance across Africa.</strong></p>
+      <p>Together we can turn practical ideas into resilient outcomes for people and nature.</p>
+      <div class="gi-badges">
+        <span class="gi-badge">Volunteers welcome</span>
+        <span class="gi-badge">Partners & collaborators</span>
+        <span class="gi-badge">Early-stage funders</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="gi-main">
+    <!-- WAYS TO CONTRIBUTE -->
+    <section class="ways gi-container">
+      <h2>Ways You Can Contribute</h2>
+      <p class="lead">Whether you are a practitioner, researcher, public servant, student, or funder, there is a path to help communities adapt.</p>
+
+      <div class="ways-grid">
+        <article class="way">
+          <h3>Volunteer Your Skills</h3>
+          <p>Support community co-design, risk mapping, data cleaning, training materials, or monitoring and learning. Flexible, remote-friendly roles.</p>
+          <div class="tags"><span class="tag">Co-design</span><span class="tag">M&amp;E</span><span class="tag">Training</span></div>
+        </article>
+        <article class="way">
+          <h3>Institutional Partnerships</h3>
+          <p>Work with us to prepare pipelines, strengthen delivery systems, and scale ecosystem-based adaptation through public services.</p>
+          <div class="tags"><span class="tag">EbA</span><span class="tag">Readiness</span><span class="tag">Delivery</span></div>
+        </article>
+        <article class="way">
+          <h3>Support & Funding</h3>
+          <p>Back pilots and readiness tracks that move from concept to execution. We ensure practical designs, safeguards, and transparent reporting.</p>
+          <div class="tags"><span class="tag">Pilots</span><span class="tag">Safeguards</span><span class="tag">Transparency</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- VOLUNTEERS & CAREERS -->
+    <section class="vc gi-container">
+      <div class="card">
+        <h2>Volunteers</h2>
+        <p>We are building a roster of volunteers to support landscape design, water resilience, community facilitation, communications, and MEL. Time commitments are flexible and may be remote or in-country depending on partner needs.</p>
+        <p><strong>Funding is limited at this stage.</strong> We are mobilizing resources and will introduce compensation and stipends as funding grows.</p>
+      </div>
+
+      <div class="card">
+        <h2>Careers</h2>
+        <div class="empty-state">There are currently no job listings. New roles will be posted here when available.</div>
+        <p style="margin-top:.6rem;">If you would like us to keep your profile on file for future roles, submit your details through the form below and indicate “Career Opportunities.”</p>
+      </div>
+    </section>
+
+    <!-- FORM -->
+    <section class="form-wrap gi-container">
+      <aside class="form-info card">
+        <h3>Before You Submit</h3>
+        <p>Tell us how you would like to contribute and where you are based. The more specific you are, the easier it is to match you with opportunities.</p>
+        <ul>
+          <li>Areas of interest: ecosystems, water, agriculture, energy, finance readiness, governance, MEL</li>
+          <li>Availability and location; languages</li>
+          <li>If you represent an institution, describe your mandate and potential collaboration areas</li>
+        </ul>
+      </aside>
+
+      <section class="form-card" aria-labelledby="gi-form-title">
+        <div class="form-head">Express Your Interest</div>
+
+        <form class="awa-form"
+              id="awa-involve-form"
+              action="https://formsubmit.co/info@adaptationworksafrica.org"
+              method="POST" autocomplete="on">
+          <!-- Redirect after submit -->
+          <input type="hidden" name="_next" value="confirmation.html" />
+          <!-- Use honeypot instead of FormSubmit captcha -->
+          <input type="hidden" name="_captcha" value="false" />
+
+          <div class="row">
+            <div>
+              <label for="fname">First Name</label>
+              <input type="text" id="fname" name="fname" placeholder="Olivia" required />
+            </div>
+            <div>
+              <label for="lname">Last Name</label>
+              <input type="text" id="lname" name="lname" placeholder="Smith" required />
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="olivia@example.org" required />
+            </div>
+            <div>
+              <label for="phone">Phone <span style="font-weight:400;color:#6a6a6a">(optional)</span></label>
+              <input type="tel" id="phone" name="phone" placeholder="+256700000000" />
+              <div class="hint">Please include your country code.</div>
+            </div>
+          </div>
+
+          <label for="affiliation">Affiliation</label>
+          <input type="text" id="affiliation" name="affiliation" placeholder="Green Africa Initiative" required />
+
+          <label for="message">How would you like to get involved?</label>
+          <textarea id="message" name="message" rows="6"
+                    placeholder="Briefly share your skills or interests (e.g., EbA design, water resilience, MEL, comms), availability, and location…"
+                    required></textarea>
+
+          <!-- Honeypot -->
+          <div style="display:none;">
+            <label>If you are a human, leave this field blank:</label>
+            <input type="text" name="_honey" />
+          </div>
+
+          <div class="form-foot">
+            <button type="submit">Submit</button>
+            <span>By submitting, you agree to our <a href="privacy-policy.html">privacy policy</a>.</span>
+          </div>
+        </form>
+      </section>
+    </section>
+  </main>
+
+  <!-- Mountain Valley Banner Strip -->
+<section class="mountain-strip"></section>
+
+  <!-- FOOTER -->
+  <footer class="footer" style="background-image: url('images/footer-bg.jpg');">
+    <div class="footer-overlay">
+      <div class="footer-content">
+        <p>&copy; 2025. All rights reserved. | Adaptation Works Africa (AWA)</p>
+        <div class="footer-links">
+          <a href="mailto:info@adaptationworksafrica.org"
+             onclick="alert('This will open your email client to contact us directly at info@adaptationworksafrica.org');">
+            info@adaptationworksafrica.org
+          </a>
+          <span>|</span>
+          <a href="#">LinkedIn</a>
+          <span>|</span>
+          <a href="privacy-policy.html">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

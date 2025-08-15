@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AWA - Home</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Fonts & Main CSS -->
+  <link href="https://fonts.googleapis.com/css?family=Inter:400,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Page-specific add-ons: keep at end of <head> so they override older rules -->
+  <style>
+    /* ===== HERO readability veil (very light) ===== */
+    .hero-video-overlay--soft{
+      position:absolute; inset:0; z-index:2;
+      background: linear-gradient(180deg, rgba(0,0,0,0.18) 0%, rgba(0,0,0,0.10) 60%, rgba(0,0,0,0.0) 100%);
+      pointer-events:none;
+    }
+    /* ===== Mission Duo (editorial split) ===== */
+    .mission-duo{
+      max-width:1100px; margin:2.2em auto; padding:0 1em; display:flex; flex-direction:column; gap:2em;
+    }
+    .mission-duo__item{ display:grid; grid-template-columns: 1.1fr 1fr; gap:2em; align-items:center; }
+    .mission-duo__item--reverse{ grid-template-columns: 1fr 1.1fr; }
+    .mission-duo__item--reverse .mission-duo__media{ order:2; }
+    .mission-duo__item--reverse .mission-duo__text{ order:1; }
+    .mission-duo__media img{ width:100%; height:360px; object-fit:cover; border-radius:16px; box-shadow:0 8px 24px rgba(0,121,107,0.12); }
+    .mission-duo__text h2{ color:#00796B; margin:0 0 .4em; }
+    .mission-duo__text p{ color:#234c46; line-height:1.6; }
+
+    /* ===== Pillars (compact cards) ===== */
+    .pillars-modern{ background:#f7fcfb; padding:2.4em 1em; }
+    .pillars-modern__grid{ max-width:1100px; margin:0 auto; display:grid; grid-template-columns: repeat(4,1fr); gap:1.2em; }
+    .pillars-modern__card{
+      background:#fff; border-radius:14px; padding:1.2em 1em; box-shadow:0 2px 12px rgba(0,121,107,0.08);
+    }
+    .pillars-modern__card h3{ color:#00796B; margin:.2em 0 .4em; }
+    .pillars-modern__card p{ color:#2d5d56; font-size:0.98rem; line-height:1.55; margin:0 0 .6em; }
+    .pillars-tag{ display:inline-block; font-size:0.82rem; background:#C5E1A5; color:#045e51; padding:.25em .6em; border-radius:999px; }
+
+    /* ===== AU Alignment ===== */
+    .au-alignment-section{
+      background:linear-gradient(110deg, #80CBC4 60%, #C5E1A5 100%);
+      padding:2.6em 1.2em; border-radius:20px; max-width:1080px; margin:2em auto;
+      box-shadow:0 2px 12px rgba(0,121,107,0.09);
+    }
+    .au-alignment-content{ display:flex; gap:1.6em; align-items:center; }
+    .au-alignment-section h2{ color:#00796B; margin:0 0 .6em; }
+    .au-alignment-section p{ color:#234c46; line-height:1.6; }
+
+    /* ===== Sectors Grid ===== */
+    .mission-sector-section{
+      background:#f5fdfc; border-radius:18px; margin:2.2em auto; max-width:1100px;
+      padding:2.2em 1em; box-shadow:0 2px 10px rgba(0,121,107,0.07);
+    }
+    .mission-sector-section h2{ color:#00796B; text-align:center; margin:0 0 .6em; }
+    .mission-sector-section p{ color:#2d5d56; text-align:center; max-width:820px; margin: 0 auto 1.2em; }
+    .sectors-grid{ display:grid; grid-template-columns: repeat(4,1fr); gap:1em; max-width:1000px; margin:0.8em auto 0; }
+    .sector-card{ background:#fff; border-radius:14px; padding:1.1em; box-shadow:0 2px 10px rgba(0,121,107,0.08); }
+    .sector-card h3{ color:#00796B; margin:.2em 0 .4em; }
+    .sector-card p{ color:#2d5d56; font-size:.98rem; line-height:1.55; margin:0 0 .5em; }
+
+    .mission-learn-more{ display:flex; justify-content:center; margin-top:1.7em; }
+    .learn-more-btn{
+      background:#00796B; color:#80CBC4; border:none; border-radius:26px;
+      padding:0.9em 2.3em; font-weight:bold; font-size:1.12em; letter-spacing:0.01em;
+      text-decoration:none; box-shadow:0 2px 12px rgba(0,121,107,0.09);
+      transition: background 0.2s, color 0.2s, box-shadow 0.2s; cursor:pointer;
+    }
+    .learn-more-btn:hover{ background:#005c51; color:#C5E1A5; box-shadow:0 4px 18px rgba(0,121,107,0.13); }
+
+    /* ===== Flagship (media + text) ===== */
+    .flagship-modern{
+      max-width:1100px; margin:2.6em auto; padding:0 1em;
+      display:grid; grid-template-columns: 1.1fr 1fr; gap:2em; align-items:center;
+    }
+    .flagship-modern__media img{
+      width:100%; height:360px; object-fit:cover; border-radius:16px; box-shadow:0 8px 24px rgba(0,121,107,0.12);
+    }
+    .flagship-modern__text h2{ color:#00796B; margin:0 0 .5em; }
+    .flagship-modern__text p{ color:#234c46; line-height:1.6; margin:0 0 .8em; }
+    .flagship-points{ list-style:none; padding:0; margin:0; display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:.4em .8em; }
+    .flagship-points li{ position:relative; padding-left:1.1em; color:#2d5d56; }
+    .flagship-points li::before{
+      content:""; position:absolute; left:0; top:.55em; width:.5em; height:.5em; border-radius:999px; background:#80CBC4;
+    }
+
+    /* ===== Hero CTA (ensure present) ===== */
+    .hero-cta{
+      display:inline-block; margin-top:1.4em; background:#00796B; color:#80CBC4;
+      padding:0.9em 2em; border-radius:28px; font-weight:bold; font-size:1.1em; letter-spacing:0.02em;
+      text-decoration:none; border:none; transition: background 0.2s, color 0.2s; box-shadow:0 2px 12px rgba(0,121,107,0.07);
+    }
+    .hero-cta:hover{ background:#004D40; color:#C5E1A5; }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 980px){
+      .mission-duo__item, .mission-duo__item--reverse{ grid-template-columns:1fr; }
+      .mission-duo__item--reverse .mission-duo__media,
+      .mission-duo__item--reverse .mission-duo__text{ order:unset; }
+      .pillars-modern__grid{ grid-template-columns:1fr 1fr; }
+      .sectors-grid{ grid-template-columns:1fr 1fr; }
+      .flagship-modern{ grid-template-columns:1fr; }
+    }
+    @media (max-width: 600px){
+      .mission-duo__media img, .flagship-modern__media img{ height:230px; }
+      .pillars-modern__grid, .sectors-grid{ grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVIGATION BAR -->
+  <nav class="navbar">
+    <div class="navbar-content">
+      <a href="index.html" class="logo-link">
+        <img src="assets/logo.svg" alt="AWA Logo" class="logo-img">
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="work.html">Our Work</a></li>
+        <li><a href="get-involved.html">Get Involved</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="awa-main">
+
+<!-- HERO (compact with card overlay) -->
+<header class="hero hero--compact" style="background-image: url('images/green-ranges.jpg');">
+  <div class="hero-inner">
+    <div class="hero-card">
+      <h1>Locally Led. Nature Powered. System Ready.</h1>
+      <p>
+        Adaptation Works Africa (AWA) advances climate resilience across Africa by pairing
+        <strong>ecosystem-based adaptation</strong>, <strong>locally led action</strong>, and
+        <strong>institutional &amp; finance readiness</strong> — so communities, ecosystems, and
+        public systems can anticipate, absorb, and adapt to climate risks.
+      </p>
+      <a href="get-involved.html" class="hero-cta">Join the Movement</a>
+    </div>
+  </div>
+</header>
+
+  <!-- MISSION & WHY (editorial split) -->
+  <section class="mission-duo">
+    <div class="arrow-bg"></div>
+    <article class="mission-duo__item">
+      <div class="mission-duo__media">
+        <img src="images/woman-basket.jpg" alt="Women leading local adaptation" />
+      </div>
+      <div class="mission-duo__text">
+        <h2>Our Mission</h2>
+        <p>
+          We empower communities across Africa to thrive in a changing climate. AWA connects local
+          priorities with global climate finance, implements nature-based and climate-smart solutions,
+          and strengthens resilience through inclusive partnerships that center vulnerable groups.
+        </p>
+      </div>
+    </article>
+
+    <article class="mission-duo__item mission-duo__item--reverse">
+      <div class="mission-duo__media">
+        <img src="images/hero.jpg" alt="Reliable water for healthy communities" />
+      </div>
+      <div class="mission-duo__text">
+        <h2>Why Adaptation Matters</h2>
+        <p>
+          Intensifying droughts, floods, and heat extremes are reshaping livelihoods, food systems,
+          and water security. Adaptation that is <strong>people-first</strong> and <strong>nature-compatible</strong>
+          safeguards health, productivity, and ecosystems—while reducing loss and damage over time.
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <!-- PILLARS -->
+  <section class="pillars-modern">
+    <div class="arrow-bg"></div>
+    <div class="pillars-modern__grid">
+      <div class="pillars-modern__card">
+        <h3>Restore &amp; Protect Ecosystems</h3>
+        <p>Landscape restoration, FMNR, wetland rehabilitation, and climate-smart land use to reduce exposure and build adaptive capacity.</p>
+        <span class="pillars-tag">EbA · FMNR · Wetlands</span>
+      </div>
+      <div class="pillars-modern__card">
+        <h3>Build Climate Finance Access</h3>
+        <p>Readiness support for GCF/AF pipelines: concept notes, logframes, ESS, fiduciary systems, and monitoring for results.</p>
+        <span class="pillars-tag">GCF · AF · Readiness</span>
+      </div>
+      <div class="pillars-modern__card">
+        <h3>Strengthen Institutions</h3>
+        <p>Policy integration at local–national levels, O&amp;M plans, and coordination platforms that make adaptation durable.</p>
+        <span class="pillars-tag">NAP/NDC · Governance</span>
+      </div>
+      <div class="pillars-modern__card">
+        <h3>Foster Partnerships &amp; Learning</h3>
+        <p>Knowledge brokering across CSOs, academia, and government; evidence synthesis and scalable community solutions.</p>
+        <span class="pillars-tag">Knowledge · Scale</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- AU AGENDA 2063 ALIGNMENT -->
+  <section class="au-alignment-section">
+    <div class="arrow-bg"></div>
+    <div class="au-alignment-content">
+      <div>
+        <h2>Aligned with the African Union’s Agenda 2063</h2>
+        <p>
+          AWA contributes to Agenda 2063—particularly inclusive growth and climate resilience—by localizing adaptation investments,
+          strengthening institutions, and restoring ecosystems linked to livelihoods. Our work translates national ambitions into
+          bankable, community-anchored interventions.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTORS -->
+  <section class="mission-sector-section">
+    <div class="arrow-bg"></div>
+    <h2>Strengthening Local Resilience Across Key Sectors</h2>
+    <p>
+      We co-design adaptation pathways with local actors and duty bearers, focusing on risk information,
+      service delivery, and finance readiness.
+    </p>
+
+    <div class="sectors-grid">
+      <div class="sector-card">
+        <h3>Agriculture</h3>
+        <p>Climate-smart agronomy, drought-tolerant varieties, soil moisture conservation, and extension systems that scale farmer-led innovation.</p>
+        <span class="pillars-tag">CSA · Extension</span>
+      </div>
+      <div class="sector-card">
+        <h3>Water</h3>
+        <p>Watershed protection, small-scale storage, inclusive WASH governance, and early-warning links for flood/drought risk.</p>
+        <span class="pillars-tag">WASH · EWS</span>
+      </div>
+      <div class="sector-card">
+        <h3>Forestry &amp; Landscapes</h3>
+        <p>FMNR, community forestry, PES pilots, and corridor restoration to secure biodiversity, microclimates, and livelihoods.</p>
+        <span class="pillars-tag">FMNR · PES</span>
+      </div>
+      <div class="sector-card">
+        <h3>Energy</h3>
+        <p>Decentralized clean energy and productive-use solutions that reduce vulnerability, especially for agro-processing and cold chains.</p>
+        <span class="pillars-tag">DRE · PUE</span>
+      </div>
+    </div>
+
+    <div class="mission-learn-more">
+      <a href="about.html" class="learn-more-btn">Learn More</a>
+    </div>
+  </section>
+
+  <!-- FLAGSHIP -->
+  <section class="flagship-modern">
+    <div class="arrow-bg"></div>
+    <div class="flagship-modern__media">
+      <img src="images/huts-valley.jpg" alt="Community adaptation near waterways" />
+    </div>
+    <div class="flagship-modern__text">
+      <h2>From Pipeline to Practice</h2>
+      <p>
+        We help governments and partners move from concepts to execution—readiness, safeguards,
+        procurement, supervision, and adaptive management—so projects deliver measurable resilience benefits.
+      </p>
+      <ul class="flagship-points">
+        <li>GCF/AF concept notes &amp; full proposals</li>
+        <li>Environmental &amp; Social safeguards (ESS)</li>
+        <li>Results frameworks, MEL, and learning loops</li>
+        <li>Community feedback &amp; grievance redress</li>
+      </ul>
+    </div>
+  </section>
+
+<!-- WORK WITH US (CTA placed right before the mountain strip) -->
+<section class="work-with-us">
+  <div class="wwu-inner">
+    <div class="wwu-text">
+      <h2>Work With Us</h2>
+      <p>
+        AWA partners with and through African public institutions, civil society, research bodies,
+        and international organizations. We welcome collaborations on EbA landscape programs,
+        climate finance readiness and pipelines, and institutional strengthening that turn plans into resilient outcomes.
+      </p>
+    </div>
+    <div class="wwu-cta">
+      <a href="partner.html" class="btn btn-light">Partner with AWA</a>
+      <a href="get-involved.html" class="btn btn-primary">Get Involved</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+  <!-- Mountain Valley Banner Strip -->
+  <section class="mountain-strip"></section>
+
+  <!-- FOOTER -->
+  <footer class="footer" style="background-image: url('images/footer-bg.jpg');">
+    <div class="footer-overlay">
+      <div class="footer-content">
+        <p>&copy; 2025. All rights reserved. | Adaptation Works Africa (AWA)</p>
+        <div class="footer-links">
+          <a href="mailto:info@adaptationworksafrica.org" onclick="alert('This will open your email client to contact us directly at info@adaptationworksafrica.org');">info@adaptationworksafrica.org</a>
+          <span>|</span>
+          <a href="#">LinkedIn</a>
+          <span>|</span>
+          <a href="privacy-policy.html">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
